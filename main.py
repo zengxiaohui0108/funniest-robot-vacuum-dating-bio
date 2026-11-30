@@ -1,14 +1,25 @@
 #!/usr/bin/env python3
-"""Funniest Robot Vacuum Dating Bio — make.fun entry."""
+"""A robot vacuum's dating bio, entered in make.fun's bounty."""
+
+from pathlib import Path
 
 ENTRY = "Looking for love: I collect dust bunnies, I'm married to my charging dock, and my biggest red flag is I literally can't climb stairs."
 
-if __name__ == "__main__":
+
+def save_entry(path: str = "/output/entry.txt") -> None:
+    """Save the bio where the runner can read it, ignoring write errors."""
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(ENTRY + "\n", encoding="utf-8")
+
+
+def main() -> None:
     print(ENTRY)
     try:
-        from pathlib import Path
-        out = Path("/output/entry.txt")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(ENTRY + "\n", encoding="utf-8")
+        save_entry()
     except OSError:
         pass
+
+
+if __name__ == "__main__":
+    main()
